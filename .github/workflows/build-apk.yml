@@ -24,6 +24,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Add Supabase Keys to local.properties
+        run: |
+          echo "SUPABASE_URL=https://gqaoiigcrxqxurybvfdm.supabase.co" >> local.properties
+          echo "SUPABASE_ANON_KEY=sb_publishable_uMvqNGpunzAOhO0_89kGfw_D_dK3HRr" >> local.properties
+
       - name: Generate debug.keystore
         run: |
           if [ ! -f debug.keystore ]; then
@@ -34,6 +39,9 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Debug APK
+        env:
+          SUPABASE_URL: "https://gqaoiigcrxqxurybvfdm.supabase.co"
+          SUPABASE_ANON_KEY: "sb_publishable_uMvqNGpunzAOhO0_89kGfw_D_dK3HRr"
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
@@ -41,3 +49,5 @@ jobs:
         with:
           name: Vaynax-Chat-APK
           path: app/build/outputs/apk/debug/*.apk
+          
+  
